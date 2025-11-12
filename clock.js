@@ -68,7 +68,7 @@ class Clock {
 export class ClockChar {
     constructor(coord_x = 0, coord_y = 0, size = 50, color = "#000000") {
         this.coord_x = coord_x;
-        this.coord_y = coord_y;
+        this.coord_y = coord_y
         this.size = size;
         this.color = color;
         this.clocks = [
@@ -90,6 +90,31 @@ export class ClockChar {
         for (let clock of this.clocks) {
             clock.angle1 = 225;
             clock.angle2 = 225;
+        }
+    }
+
+    update_clock_pos(new_x, new_y) {
+        this.coord_x = new_x; 
+        this.coord_y = new_y;
+
+        let x = -1;
+        let y = -2;
+
+        for (let clock of this.clocks) {
+            clock.coord_x = this.coord_x + this.size*x;
+            clock.coord_y = this.coord_y + this.size*Math.floor(y);
+
+            x = (x+2)%3-1;
+            if (x == -1) {
+                y = (y+3)%5-2;
+            }
+        }
+    }
+
+    update_handle_color(handle_color) {
+        this.color = handle_color;
+        for (let clock of this.clocks) {
+            clock.handle_color = handle_color
         }
     }
 
@@ -140,11 +165,11 @@ export class ClockChar {
                 "└─┘"
             ],
             "1": [
+                "  ╷",
                 "  │",
                 "  │",
                 "  │",
-                "  │",
-                "  │"
+                "  ╵"
             ],
             "2": [
                 "╶─┐",
@@ -161,11 +186,11 @@ export class ClockChar {
                 "╶─┘"
             ],
             "4": [
-                "│ │",
+                "╷ ╷",
                 "│ │",
                 "└─│",
                 "  │",
-                "  │"
+                "  ╵"
             ],
             "5": [
                 "┌─╴",
@@ -186,7 +211,7 @@ export class ClockChar {
                 "  │",
                 "  │",
                 "  │",
-                "  │"
+                "  ╵"
             ],
             "8": [
                 "┌─┐",
